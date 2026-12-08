@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: automated-remote-job-applier
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix server install && npm --prefix client install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AZURE_OPENAI_ENDPOINT
+        value: https://anarusai.openai.azure.com
+      - key: AZURE_OPENAI_DEPLOYMENT
+        value: gpt-4.1
+      - key: AZURE_OPENAI_API_VERSION
+        value: 2025-01-01-preview
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: AUTHORIZED_ATS_ENDPOINT
+        sync: false
+      - key: AUTHORIZED_ATS_API_KEY
+        sync: false
+      - key: LINKEDIN_PARTNER_TOKEN
+        sync: false
+      - key: GREENHOUSE_BOARDS
+        sync: false
+      - key: LEVER_SITES
+        sync: false
