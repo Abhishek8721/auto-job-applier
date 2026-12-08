@@ -373,8 +373,6 @@ export function AutomationProvider({ children }) {
           },
           existingKeys,
           includeAuthorizedSandbox: currentSettings.includeAuthorizedSandbox,
-          greenhouseBoards: currentSettings.greenhouseBoards,
-          leverSites: currentSettings.leverSites,
         },
         setWakeState
       );

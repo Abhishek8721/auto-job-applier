@@ -17,6 +17,10 @@ services:
         value: 2025-01-01-preview
       - key: AZURE_OPENAI_API_KEY
         sync: false
+      - key: JSEARCH_RAPIDAPI_KEY
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL
@@ -27,7 +31,9 @@ services:
         sync: false
       - key: LINKEDIN_PARTNER_TOKEN
         sync: false
-      - key: GREENHOUSE_BOARDS
+      - key: LINKEDIN_PARTNER_JOBS_ENDPOINT
         sync: false
-      - key: LEVER_SITES
+      - key: NAUKRI_PARTNER_TOKEN
+        sync: false
+      - key: NAUKRI_PARTNER_JOBS_ENDPOINT
         sync: false

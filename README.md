@@ -15,12 +15,12 @@ Designed specifically for **Render Free Tier** deployment with stateless backend
   - Posted Window: `Last 24 hours`
   - Excludes internships and unpaid positions
   - Automatic duplicate prevention across runs using `dedupeHash`, `source::externalId`, and URL matching
-- **Authorized Sources Only**:
-  - **Remotive Public API** (real remote developer listings)
-  - **Arbeitnow Public API** (real remote job board listings)
-  - Optional public **Greenhouse** boards & **Lever** career sites
-  - **LinkedIn Easy Apply** status verification (requires official `LINKEDIN_PARTNER_TOKEN`; never scrapes or bypasses login/CAPTCHA)
-  - **Authorized ATS Partner Integration** (`/api/authorized-ats/submit` built-in sandbox or custom `AUTHORIZED_ATS_ENDPOINT` webhook) for permitted automated submissions with exponential-backoff retry handling
+- **Authorized LinkedIn & Naukri Sources Only**:
+  - **LinkedIn (`linkedin.com`)** & **Naukri (`naukri.com`)** ONLY via authorized API channels:
+    - **JSearch RapidAPI** (`JSEARCH_RAPIDAPI_KEY`) filtered strictly to `linkedin.com` and `naukri.com`
+    - **SerpApi Google Jobs** (`SERPAPI_API_KEY`) filtered strictly to `linkedin.com` and `naukri.com`
+    - Optional official Partner endpoints (`LINKEDIN_PARTNER_TOKEN` / `NAUKRI_PARTNER_TOKEN`)
+  - Never scrapes LinkedIn/Naukri or bypasses login/CAPTCHA protections; jobs without official Partner write authorization are marked **`prepared`** with their direct LinkedIn/Naukri apply link and tailored cover letter
 - **Truthful AI Evaluation & Drafting**:
   - Evaluates job descriptions against your saved profile/resume using **Azure OpenAI** (`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`, `AZURE_OPENAI_API_KEY`) or standard **OpenAI API** (`OPENAI_API_KEY`), with a deterministic local keyword matcher fallback if neither key is set
   - Customizes cover letters and answers strictly from your saved profile

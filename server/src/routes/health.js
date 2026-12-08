@@ -36,9 +36,11 @@ router.get('/', (_req, res) => {
     azureEndpointConfigured: Boolean(azureEndpoint),
     azureApiKeyMissing: Boolean(azureEndpoint && !azureKey),
     integrations: {
-      remotive: true,
-      arbeitnow: true,
+      allowedPlatforms: ['linkedin.com', 'naukri.com'],
+      jsearchConfigured: Boolean((process.env.JSEARCH_RAPIDAPI_KEY || '').trim()),
+      serpApiConfigured: Boolean((process.env.SERPAPI_API_KEY || '').trim()),
       linkedinPartnerConfigured: Boolean((process.env.LINKEDIN_PARTNER_TOKEN || '').trim()),
+      naukriPartnerConfigured: Boolean((process.env.NAUKRI_PARTNER_TOKEN || '').trim()),
       authorizedAtsEndpointConfigured: Boolean(
         (process.env.AUTHORIZED_ATS_ENDPOINT || '').trim()
       ),

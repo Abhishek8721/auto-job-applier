@@ -15,17 +15,13 @@ router.post('/discover', async (req, res) => {
     const {
       filters = {},
       existingKeys = [],
-      includeAuthorizedSandbox = true,
-      greenhouseBoards = [],
-      leverSites = [],
+      includeAuthorizedSandbox = false,
     } = req.body || {};
 
     const result = await discoverJobs({
       filters,
       existingKeys,
       includeAuthorizedSandbox,
-      greenhouseBoards,
-      leverSites,
     });
 
     res.json(result);

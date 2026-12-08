@@ -8,8 +8,6 @@ export default function SettingsPage() {
   const [form, setForm] = useState(() => ({
     ...settings,
     rolesText: (settings.roles || DEFAULT_SETTINGS.roles).join('\n'),
-    greenhouseText: (settings.greenhouseBoards || []).join(', '),
-    leverText: (settings.leverSites || []).join(', '),
   }));
   const [savedNotice, setSavedNotice] = useState('');
 
@@ -18,16 +16,6 @@ export default function SettingsPage() {
     const roles = form.rolesText
       .split(/\r?\n/)
       .map((r) => r.trim())
-      .filter(Boolean);
-
-    const greenhouseBoards = form.greenhouseText
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    const leverSites = form.leverText
-      .split(',')
-      .map((s) => s.trim())
       .filter(Boolean);
 
     updateSettings({
@@ -41,8 +29,6 @@ export default function SettingsPage() {
       matchThreshold: Math.max(0, Math.min(100, Number(form.matchThreshold ?? 70))),
       maxRetries: Math.max(1, Math.min(5, Number(form.maxRetries || 3))),
       includeAuthorizedSandbox: Boolean(form.includeAuthorizedSandbox),
-      greenhouseBoards,
-      leverSites,
     });
 
     setSavedNotice('Automation rules saved.');
@@ -166,7 +152,23 @@ export default function SettingsPage() {
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-slate-900">Authorized Job Sources</h2>
+        <h2 className="text-sm font-semibold text-slate-900">
+          Target Platforms: LinkedIn & Naukri ONLY
+        </h2>
+
+        <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+          <p className="font-semibold text-slate-900">
+            Authorized API Discovery (No Scraping / No Auth Bypass)
+          </p>
+          <p className="text-slate-600 leading-relaxed">
+            Discovery is restricted exclusively to <strong>linkedin.com</strong> and{' '}
+            <strong>naukri.com</strong> listings via authorized APIs. Configure{' '}
+            <code className="font-mono bg-slate-200/70 px-1 rounded">JSEARCH_RAPIDAPI_KEY</code>,{' '}
+            <code className="font-mono bg-slate-200/70 px-1 rounded">SERPAPI_API_KEY</code>, or
+            official Partner tokens in <code className="font-mono">.env</code> / Render Environment
+            Variables.
+          </p>
+        </div>
 
         <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer p-3 rounded-lg bg-slate-50 border border-slate-200">
           <input
@@ -177,42 +179,16 @@ export default function SettingsPage() {
           />
           <div>
             <span className="font-semibold text-slate-900">
-              Enable Authorized ATS Partner Integration (Built-in Sandbox / Webhook)
+              Enable LinkedIn & Naukri Sandbox Demo Listings
             </span>
             <p className="text-slate-500 mt-0.5">
-              Demonstrates real end-to-end automated submission with retry handling via{' '}
-              <code className="font-mono">/api/authorized-ats/submit</code> alongside live Remotive
-              and Arbeitnow feeds (which are marked Prepared with direct apply links).
+              Optional demo listings for testing end-to-end automated submission via{' '}
+              <code className="font-mono">/api/authorized-ats/submit</code> without external job
+              API keys. Keep unchecked in production when using live JSearch / SerpApi / Partner
+              credentials.
             </p>
           </div>
         </label>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Optional Greenhouse Board Slugs (comma-separated)
-            </label>
-            <input
-              type="text"
-              value={form.greenhouseText}
-              onChange={(e) => setForm({ ...form, greenhouseText: e.target.value })}
-              placeholder="e.g. vercel, stripe"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
-              Optional Lever Career Sites (comma-separated)
-            </label>
-            <input
-              type="text"
-              value={form.leverText}
-              onChange={(e) => setForm({ ...form, leverText: e.target.value })}
-              placeholder="e.g. netflix, linear"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
-            />
-          </div>
-        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4">

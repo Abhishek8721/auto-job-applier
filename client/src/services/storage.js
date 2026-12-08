@@ -39,9 +39,7 @@ export const DEFAULT_SETTINGS = {
   dailyLimit: 15,
   matchThreshold: 70,
   maxRetries: 3,
-  includeAuthorizedSandbox: true,
-  greenhouseBoards: [],
-  leverSites: [],
+  includeAuthorizedSandbox: false,
 };
 
 export function getTodayKey() {
