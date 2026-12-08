@@ -97,7 +97,7 @@ Express serves both `/api/*` and the built React app from `client/dist` on `http
 2. In Render, click **New + → Blueprint** (or **Web Service**) and connect your repository.
 3. Render automatically reads `render.yaml`:
    - **Plan**: `free`
-   - **Build Command**: `npm install && npm --prefix server install && npm --prefix client install && npm run build`
+   - **Build Command**: `npm install --include=dev && npm run build`
    - **Start Command**: `npm start`
    - **Health Check Path**: `/api/health`
 4. Add your secret environment variables in the Render Dashboard (`OPENAI_API_KEY`, and optionally `AUTHORIZED_ATS_ENDPOINT`, `AUTHORIZED_ATS_API_KEY`, `LINKEDIN_PARTNER_TOKEN`, `GREENHOUSE_BOARDS`, `LEVER_SITES`).

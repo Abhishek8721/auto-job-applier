@@ -9,15 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "automated-remote-job-applier": "file:..",
-    "lucide-react": "^0.475.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
     "@tailwindcss/postcss": "^4.0.9",
     "@vitejs/plugin-react": "^4.3.4",
+    "automated-remote-job-applier": "file:..",
     "autoprefixer": "^10.4.20",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.9",
     "vite": "^6.1.1"
   }
