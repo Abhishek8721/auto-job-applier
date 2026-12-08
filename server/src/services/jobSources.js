@@ -105,24 +105,21 @@ async function fetchViaJSearch(roles = [], postedWithinHours = 24) {
   if (!apiKey) return [];
 
   const datePosted = postedWithinHours <= 24 ? 'today' : '3days';
-  const roleQuery =
+  const country = (process.env.JOB_SEARCH_COUNTRY || 'in').trim();
+  const targetRoles =
     roles.length > 0
-      ? roles.slice(0, 4).join(' OR ')
-      : 'Full-Stack Developer OR React Developer OR Node.js Developer OR Software Engineer';
-
-  const queries = [
-    `${roleQuery} remote site:linkedin.com OR linkedin`,
-    `${roleQuery} remote naukri`,
-  ];
+      ? roles.slice(0, 3)
+      : ['Full-Stack Developer', 'React Developer', 'Node.js Developer'];
 
   const results = [];
-  for (const q of queries) {
+  for (const role of targetRoles) {
     const params = new URLSearchParams({
-      query: q,
+      query: `${role} remote`,
       page: '1',
       num_pages: '2',
       date_posted: datePosted,
       work_from_home: 'true',
+      ...(country ? { country } : {}),
     });
 
     const data = await fetchJsonWithTimeout(
@@ -198,23 +195,20 @@ async function fetchViaSerpApi(roles = [], postedWithinHours = 24) {
   if (!apiKey) return [];
 
   const dateChip = postedWithinHours <= 24 ? 'date_posted:today' : 'date_posted:3days';
-  const rolePart =
+  const gl = (process.env.JOB_SEARCH_COUNTRY || 'in').trim();
+  const targetRoles =
     roles.length > 0
-      ? `(${roles.slice(0, 4).join(' OR ')})`
-      : '(Full-Stack Developer OR React Developer OR Node.js Developer OR Software Engineer)';
-
-  const queries = [
-    `${rolePart} remote LinkedIn`,
-    `${rolePart} remote Naukri`,
-  ];
+      ? roles.slice(0, 3)
+      : ['Full-Stack Developer', 'React Developer', 'Node.js Developer'];
 
   const results = [];
-  for (const q of queries) {
+  for (const role of targetRoles) {
     const params = new URLSearchParams({
       engine: 'google_jobs',
-      q,
+      q: `${role} remote`,
       chips: dateChip,
       ltype: '1', // Work from home / remote
+      ...(gl ? { gl } : {}),
       api_key: apiKey,
     });
 

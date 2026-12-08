@@ -21,6 +21,8 @@ services:
         sync: false
       - key: SERPAPI_API_KEY
         sync: false
+      - key: JOB_SEARCH_COUNTRY
+        value: in
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL

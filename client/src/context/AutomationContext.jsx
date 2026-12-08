@@ -397,6 +397,15 @@ export function AutomationProvider({ children }) {
 
       const queue = discovery.jobs || [];
       if (queue.length === 0) {
+        for (const src of discovery.sourceStatuses || []) {
+          if (src.status !== 'connected' || src.fetched === 0) {
+            addActivity(
+              src.status === 'error' ? 'error' : 'warning',
+              `Source ${src.source}: ${src.status}`,
+              src.error || src.note || 'Returned 0 matching jobs.'
+            );
+          }
+        }
         setPipelineProgress({
           stage: 'No new unseen remote jobs matched filters in the last 24h.',
           currentStep: 5,
