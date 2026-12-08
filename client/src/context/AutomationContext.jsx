@@ -361,6 +361,21 @@ export function AutomationProvider({ children }) {
       `Target roles: ${currentSettings.roles.join(', ')} • Remote ONLY • Last ${currentSettings.postedWithinHours}h`
     );
 
+    if (currentSettings.autoOpenSearchTabsOnStart) {
+      api
+        .openSearchTabs({ roles: currentSettings.roles, platforms: ['linkedin', 'naukri'] })
+        .then(() => {
+          addActivity(
+            'info',
+            'Opened LinkedIn & Naukri search tabs in local browser',
+            'Filtered for last 24h & remote/WFH roles.'
+          );
+        })
+        .catch(() => {
+          // Non-fatal if running in cloud/headless environment
+        });
+    }
+
     try {
       const existingKeys = buildExistingKeys();
       const discovery = await api.discoverJobs(
@@ -523,6 +538,85 @@ export function AutomationProvider({ children }) {
     [addActivity, addErrorLog]
   );
 
+  const openPlatformSearch = useCallback(
+    async (platform) => {
+      try {
+        const res = await api.openSearchTabs({
+          roles: settingsRef.current.roles,
+          platforms: [platform],
+        });
+        addActivity(
+          'info',
+          `Opened ${platform === 'linkedin' ? 'LinkedIn' : 'Naukri'} search in browser`,
+          res.urls?.[platform === 'linkedin' ? 'linkedinUrl' : 'naukriUrl'] || ''
+        );
+      } catch (err) {
+        addErrorLog('Browser Launcher', err.message, 'warning');
+      }
+    },
+    [addActivity, addErrorLog]
+  );
+
+  const openJobInBrowser = useCallback(
+    async (job) => {
+      if (job.coverLetter && navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(job.coverLetter);
+        } catch {
+          // Ignore clipboard permissions error
+        }
+      }
+      if (!job.applyUrl) return;
+      try {
+        await api.openInBrowser(job.applyUrl);
+      } catch {
+        window.open(job.applyUrl, '_blank', 'noopener,noreferrer');
+      }
+    },
+    []
+  );
+
+  const markJobAppliedManually = useCallback(
+    (job) => {
+      const nowIso = new Date().toISOString();
+      const updated = {
+        ...job,
+        status: 'submitted',
+        confirmationId: 'MANUAL-BROWSER',
+        submittedAt: nowIso,
+        statusReason: 'Confirmed submitted manually in your browser session.',
+      };
+      upsertJob(updated);
+      appendHistory({
+        id: makeId('app'),
+        dedupeHash: updated.dedupeHash,
+        externalId: updated.externalId,
+        title: updated.title,
+        company: updated.company,
+        source: updated.source,
+        location: updated.location,
+        applyUrl: updated.applyUrl,
+        matchScore: updated.matchScore,
+        status: 'submitted',
+        confirmationId: 'MANUAL-BROWSER',
+        statusReason: updated.statusReason,
+        coverLetter: updated.coverLetter,
+        answers: updated.answers,
+        attempts: 1,
+        easyApplyStatus: updated.easyApplyStatus,
+        automationAuthorized: updated.automationAuthorized,
+        timestamp: nowIso,
+      });
+      updateDaily((d) => ({
+        ...d,
+        submittedToday: d.submittedToday + 1,
+        pendingToday: Math.max(0, d.pendingToday - 1),
+      }));
+      addActivity('success', `Marked Applied: ${job.title}`, `${job.company} (Browser)`);
+    },
+    [addActivity, appendHistory, updateDaily, upsertJob]
+  );
+
   const clearLogs = useCallback(() => {
     storage.saveLogs([]);
     setLogs([]);
@@ -562,6 +656,9 @@ export function AutomationProvider({ children }) {
         resumeAutomation,
         stopAutomation,
         retryJob,
+        openPlatformSearch,
+        openJobInBrowser,
+        markJobAppliedManually,
         refreshHealth,
         clearLogs,
         clearAllRecords,

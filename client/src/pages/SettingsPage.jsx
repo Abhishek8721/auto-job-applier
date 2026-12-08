@@ -29,6 +29,7 @@ export default function SettingsPage() {
       matchThreshold: Math.max(0, Math.min(100, Number(form.matchThreshold ?? 70))),
       maxRetries: Math.max(1, Math.min(5, Number(form.maxRetries || 3))),
       includeAuthorizedSandbox: Boolean(form.includeAuthorizedSandbox),
+      autoOpenSearchTabsOnStart: Boolean(form.autoOpenSearchTabsOnStart),
     });
 
     setSavedNotice('Automation rules saved.');
@@ -169,6 +170,24 @@ export default function SettingsPage() {
             Variables.
           </p>
         </div>
+
+        <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <input
+            type="checkbox"
+            checked={Boolean(form.autoOpenSearchTabsOnStart)}
+            onChange={(e) => setForm({ ...form, autoOpenSearchTabsOnStart: e.target.checked })}
+            className="mt-0.5 rounded accent-indigo-600"
+          />
+          <div>
+            <span className="font-semibold text-slate-900">
+              Auto-open filtered LinkedIn & Naukri search tabs when starting automation (localhost)
+            </span>
+            <p className="text-slate-500 mt-0.5">
+              Launches your default desktop browser to your filtered 24h Remote LinkedIn & Naukri
+              searches when you click <strong>Start Automation</strong>.
+            </p>
+          </div>
+        </label>
 
         <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer p-3 rounded-lg bg-slate-50 border border-slate-200">
           <input

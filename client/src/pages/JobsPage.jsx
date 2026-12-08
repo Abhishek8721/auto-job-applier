@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import JobCard from '../components/JobCard.jsx';
 import JobDetailModal from '../components/JobDetailModal.jsx';
+import BrowserLaunchBar from '../components/BrowserLaunchBar.jsx';
 import { useAutomation } from '../context/AutomationContext.jsx';
 
 const FILTERS = [
@@ -13,7 +14,7 @@ const FILTERS = [
 ];
 
 export default function JobsPage() {
-  const { jobs, retryJob } = useAutomation();
+  const { jobs, retryJob, openJobInBrowser, markJobAppliedManually } = useAutomation();
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedJob, setSelectedJob] = useState(null);
@@ -34,6 +35,7 @@ export default function JobsPage() {
 
   return (
     <div className="space-y-5 animate-fade-slide">
+      <BrowserLaunchBar />
       <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -75,6 +77,8 @@ export default function JobsPage() {
               job={job}
               onInspect={setSelectedJob}
               onRetry={retryJob}
+              onCopyAndOpen={openJobInBrowser}
+              onMarkApplied={markJobAppliedManually}
             />
           ))}
         </div>

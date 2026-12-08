@@ -127,4 +127,20 @@ export const api = {
       onWakeState,
     });
   },
+
+  openInBrowser(url, onWakeState) {
+    return requestWithWakeRetry('/api/browser/open', {
+      method: 'POST',
+      body: { url },
+      onWakeState,
+    });
+  },
+
+  openSearchTabs(payload, onWakeState) {
+    return requestWithWakeRetry('/api/browser/open-searches', {
+      method: 'POST',
+      body: payload,
+      onWakeState,
+    });
+  },
 };

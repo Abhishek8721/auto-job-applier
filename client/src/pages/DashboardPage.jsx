@@ -5,10 +5,17 @@ import ChartsSection from '../components/ChartsSection.jsx';
 import ActivityFeed from '../components/ActivityFeed.jsx';
 import JobCard from '../components/JobCard.jsx';
 import JobDetailModal from '../components/JobDetailModal.jsx';
+import BrowserLaunchBar from '../components/BrowserLaunchBar.jsx';
 import { useAutomation } from '../context/AutomationContext.jsx';
 
 export default function DashboardPage({ onNavigate }) {
-  const { jobs, retryJob, sourceStatuses } = useAutomation();
+  const {
+    jobs,
+    retryJob,
+    openJobInBrowser,
+    markJobAppliedManually,
+    sourceStatuses,
+  } = useAutomation();
   const [selectedJob, setSelectedJob] = useState(null);
 
   const recentJobs = jobs.slice(0, 6);
@@ -16,6 +23,7 @@ export default function DashboardPage({ onNavigate }) {
   return (
     <div className="space-y-6 animate-fade-slide">
       <StatCards />
+      <BrowserLaunchBar />
       <PipelineProgress />
       <ChartsSection />
 
@@ -55,6 +63,8 @@ export default function DashboardPage({ onNavigate }) {
                   job={job}
                   onInspect={setSelectedJob}
                   onRetry={retryJob}
+                  onCopyAndOpen={openJobInBrowser}
+                  onMarkApplied={markJobAppliedManually}
                 />
               ))}
             </div>

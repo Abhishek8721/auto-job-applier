@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS = {
   matchThreshold: 70,
   maxRetries: 3,
   includeAuthorizedSandbox: false,
+  autoOpenSearchTabsOnStart: true,
 };
 
 export function getTodayKey() {

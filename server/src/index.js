@@ -9,6 +9,7 @@ import healthRouter from './routes/health.js';
 import jobsRouter from './routes/jobs.js';
 import profileRouter from './routes/profile.js';
 import authorizedAtsRouter from './routes/authorizedAts.js';
+import browserRouter from './routes/browser.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,6 +36,7 @@ app.use('/api/health', healthRouter);
 app.use('/api/jobs', jobsRouter);
 app.use('/api/profile', profileRouter);
 app.use('/api/authorized-ats', authorizedAtsRouter);
+app.use('/api/browser', browserRouter);
 
 // Serve built React frontend in production (single-service Render deployment)
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

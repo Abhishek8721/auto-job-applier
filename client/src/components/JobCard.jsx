@@ -7,6 +7,7 @@ import {
   ShieldAlert,
   MapPin,
   Clock,
+  Check,
 } from 'lucide-react';
 
 const STATUS_BADGE = {
@@ -35,7 +36,7 @@ function timeAgo(iso) {
   return `${diffHrs}h ago`;
 }
 
-export default function JobCard({ job, onInspect, onRetry }) {
+export default function JobCard({ job, onInspect, onRetry, onCopyAndOpen, onMarkApplied }) {
   const initial = (job.company || 'C').charAt(0).toUpperCase();
   const score = typeof job.matchScore === 'number' ? job.matchScore : null;
 
@@ -127,7 +128,7 @@ export default function JobCard({ job, onInspect, onRetry }) {
           {STATUS_LABEL[job.status] || job.status}
         </span>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {job.status === 'failed' && onRetry && (
             <button
               onClick={() => onRetry(job)}
@@ -135,6 +136,16 @@ export default function JobCard({ job, onInspect, onRetry }) {
             >
               <RotateCw className="w-3 h-3" />
               Retry
+            </button>
+          )}
+          {job.status === 'prepared' && onMarkApplied && (
+            <button
+              onClick={() => onMarkApplied(job)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer"
+              title="Mark as applied after submitting in your browser"
+            >
+              <Check className="w-3 h-3" />
+              Mark Applied
             </button>
           )}
           <button
@@ -145,15 +156,19 @@ export default function JobCard({ job, onInspect, onRetry }) {
             Details
           </button>
           {job.applyUrl && (
-            <a
-              href={job.applyUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white"
+            <button
+              type="button"
+              onClick={() =>
+                onCopyAndOpen
+                  ? onCopyAndOpen(job)
+                  : window.open(job.applyUrl, '_blank', 'noopener,noreferrer')
+              }
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+              title="Copies cover letter and opens application link in browser"
             >
-              <span>Apply</span>
+              <span>{job.coverLetter ? 'Copy & Open' : 'Apply'}</span>
               <ExternalLink className="w-3 h-3" />
-            </a>
+            </button>
           )}
         </div>
       </div>
